@@ -30,6 +30,7 @@ const BackToTop = () => {
       {isVisible && (
         <motion.button
           className="fixed bottom-8 right-8 w-12 h-12 bg-accent-500 hover:bg-accent-600 text-white rounded-full flex items-center justify-center shadow-lg hover-glow z-40"
+          aria-label="Back to top"
           onClick={scrollToTop}
           initial={{ opacity: 0, scale: 0 }}
           animate={{ opacity: 1, scale: 1 }}

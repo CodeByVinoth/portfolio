@@ -20,15 +20,15 @@ export default {
           900: '#0f172a',
         },
         accent: {
-          400: '#a855f7',
-          500: '#9333ea',
-          600: '#7c3aed',
+          400: '#aa92ff',
+          500: '#6841ed',
+          600: '#5029ce',
         },
         // ✅ Added this so "border-border" works
         border: '#e2e8f0', // same as gray-200
       },
       fontFamily: {
-        'sans': ['Inter', 'system-ui', 'sans-serif'],
+        'sans': ['DM Sans Variable', 'system-ui', 'sans-serif'],
         'mono': ['JetBrains Mono', 'monospace'],
       },
       animation: {
