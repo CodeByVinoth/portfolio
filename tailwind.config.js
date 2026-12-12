@@ -20,16 +20,16 @@ export default {
           900: '#0f172a',
         },
         accent: {
-          400: '#aa92ff',
-          500: '#6841ed',
-          600: '#5029ce',
+          400: '#ff8c65',
+          500: '#ff6127',
+          600: '#d94915',
         },
         // ✅ Added this so "border-border" works
         border: '#e2e8f0', // same as gray-200
       },
       fontFamily: {
-        'sans': ['DM Sans Variable', 'system-ui', 'sans-serif'],
-        'mono': ['JetBrains Mono', 'monospace'],
+        'sans': ['Manrope Variable', 'system-ui', 'sans-serif'],
+        'mono': ['IBM Plex Mono', 'monospace'],
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-in-out',
@@ -61,8 +61,8 @@ export default {
           '50%': { transform: 'translateY(-20px)' },
         },
         glow: {
-          '0%': { boxShadow: '0 0 20px rgba(147, 51, 234, 0.3)' },
-          '100%': { boxShadow: '0 0 30px rgba(147, 51, 234, 0.6)' },
+          '0%': { boxShadow: '0 0 20px rgba(255, 97, 39, 0.3)' },
+          '100%': { boxShadow: '0 0 30px rgba(255, 97, 39, 0.6)' },
         },
       },
       backdropBlur: {

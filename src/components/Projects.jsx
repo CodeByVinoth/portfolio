@@ -1,3 +1,8 @@
+import { useState, useRef } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
+import Heading from "./Heading";
+import ProjectArt from "./ProjectArt";
+
 const projectsData = [
   {
     id: 1,
@@ -22,7 +27,6 @@ const projectsData = [
       demo: null,
       documentation: null,
     },
-    color: "#10b981",
   },
   {
     id: 2,
@@ -51,7 +55,6 @@ const projectsData = [
       demo: null,
       documentation: null,
     },
-    color: "#f59e0b",
   },
   {
     id: 3,
@@ -81,7 +84,6 @@ const projectsData = [
       demo: null,
       documentation: null,
     },
-    color: "#8b5cf6",
   },
   {
     id: 4,
@@ -106,7 +108,6 @@ const projectsData = [
       demo: null,
       documentation: null,
     },
-    color: "#ec4899",
   },
   {
     id: 5,
@@ -131,7 +132,6 @@ const projectsData = [
       demo: "https://terndra.vercel.app/",
       documentation: null,
     },
-    color: "#14b8a6",
   },
   {
     id: 6,
@@ -156,59 +156,134 @@ const projectsData = [
       demo: null,
       documentation: null,
     },
-    color: "#06b6d4",
   },
 ];
 
 export default function Projects() {
+  const [selected, setSelected] = useState(0);
+  const modal = useRef(null);
+  const project = projectsData[selected];
+  function change(step) {
+    setSelected(
+      (current) => (current + step + projectsData.length) % projectsData.length,
+    );
+    modal.current.scrollTop = 0;
+  }
   return (
-    <section id="projects">
+    <section id="projects" className="chapter">
       <div className="frame">
-        <h2>Featured Projects</h2>
-        <p className="mb-8 text-lg">
-          Crafting digital experiences with modern technologies and scalable
-          architecture
-        </p>
-        {projectsData.map((p) => (
-          <details key={p.id}>
-            <summary>
-              <small>0{p.id}</small>
-              <strong>{p.title}</strong>
-              <span>{p.period}</span>
-            </summary>
-            <article>
-              <b>
-                {p.category} · {p.type} · {p.status}
-              </b>
-              <p>{p.description}</p>
-              <div className="tags">
-                {p.technologies.map((t) => (
-                  <span key={t}>{t}</span>
-                ))}
-              </div>
-              <p>{p.longDescription}</p>
-              <ul className="list-disc pl-5">
-                {p.achievements.map((a) => (
-                  <li key={a}>{a}</li>
-                ))}
-              </ul>
-              <p>{p.skills.join(" · ")}</p>
-              {Object.entries(p.links).map(
-                ([name, url]) =>
-                  url && (
-                    <a
-                      className="pill black mr-2 capitalize"
-                      key={name}
-                      href={url}
-                    >
-                      {name} ↗
-                    </a>
-                  ),
-              )}
-            </article>
-          </details>
-        ))}
+        <Heading
+          number="03"
+          caption="Crafting digital experiences with modern technologies and scalable architecture"
+        >
+          Featured Projects
+        </Heading>
+        <div className="gallery">
+          {projectsData.map((item, i) => (
+            <button
+              type="button"
+              className="project"
+              key={item.id}
+              aria-haspopup="dialog"
+              data-reveal
+              onClick={() => {
+                setSelected(i);
+                modal.current.showModal();
+                modal.current.scrollTop = 0;
+              }}
+            >
+              <ProjectArt id={item.id} />
+              <span className="label">
+                <span>
+                  <small className="mono">
+                    {item.category} · {item.period}
+                  </small>
+                  <strong>{item.title}</strong>
+                  <span className="summary">{item.description}</span>
+                </span>
+                <span className="round">
+                  <ArrowUpRight />
+                </span>
+              </span>
+            </button>
+          ))}
+        </div>
       </div>
+      <dialog
+        ref={modal}
+        aria-labelledby="project-name"
+        onClick={(e) => {
+          if (e.target === modal.current) modal.current.close();
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") change(1);
+          if (e.key === "ArrowLeft") change(-1);
+        }}
+      >
+        <div className="modal-head">
+          <button
+            className="round"
+            aria-label="Previous project"
+            onClick={() => change(-1)}
+          >
+            <ArrowLeft />
+          </button>
+          <span className="mono">
+            0{project.id} / 0{projectsData.length}
+          </span>
+          <button
+            className="round"
+            aria-label="Next project"
+            onClick={() => change(1)}
+          >
+            <ArrowRight />
+          </button>
+          <button
+            className="round close"
+            aria-label="Close project"
+            onClick={() => modal.current.close()}
+          >
+            <X />
+          </button>
+        </div>
+        <article key={selected} aria-live="polite">
+          <div className="mono">
+            {project.period} · {project.type} · {project.status}
+          </div>
+          <h3 id="project-name">{project.title}</h3>
+          <p>{project.longDescription}</p>
+          <div className="tags">
+            {project.technologies.map((t) => (
+              <span key={t}>{t}</span>
+            ))}
+          </div>
+          <h4>Achievements</h4>
+          <ul>
+            {project.achievements.map((a) => (
+              <li key={a}>{a}</li>
+            ))}
+          </ul>
+          <h4>Skills</h4>
+          <p>{project.skills.join(" · ")}</p>
+          <div className="project-links">
+            {Object.entries(project.links).map(
+              ([key, href]) =>
+                href && (
+                  <a
+                    className="inline-link"
+                    key={key}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {key === "github" ? "GitHub" : "Live Demo"}{" "}
+                    <ArrowUpRight size={17} />
+                  </a>
+                ),
+            )}
+          </div>
+        </article>
+      </dialog>
     </section>
   );
 }

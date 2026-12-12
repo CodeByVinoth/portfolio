@@ -5,33 +5,63 @@ const sections = ["Home", "About", "Skills", "Projects", "Experience"];
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
+  const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    const elements = Array.from(document.querySelectorAll("main section"));
-    const update = () =>
+    const elements = [...document.querySelectorAll("main > section")];
+    function update() {
       setActive(
         elements.filter((el) => el.getBoundingClientRect().top <= 145).at(-1)
           ?.id,
       );
+      setScrolled(window.scrollY > 20);
+    }
+    const close = () => setOpen(false);
+    const outside = (e) => {
+      if (!e.target.closest("header")) close();
+    };
     update();
+    document.addEventListener("pointerdown", outside);
     window.addEventListener("scroll", update);
-    return () => window.removeEventListener("scroll", update);
+    window.addEventListener("resize", close);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", close);
+    };
   }, []);
   return (
     <header
+      className={scrolled || open ? "solid" : ""}
       onKeyDown={(e) => {
         if (e.key === "Escape") setOpen(false);
       }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
     >
       <div className="frame bar">
-        <a
-          href="#home"
-          className="brand"
-          aria-label="Vinothkanna JR home"
-          onClick={() => setOpen(false)}
-        >
-          VK<span>.</span>
+        <a className="brand" href="#home" onClick={() => setOpen(false)}>
+          <img
+            width="58"
+            height="33"
+            alt="Vinothkanna JR home"
+            src="/mark.svg"
+          />
         </a>
-        <nav className={open ? "expanded" : ""}>
+        <button
+          aria-label="Navigation menu"
+          aria-controls="navigation"
+          aria-expanded={open}
+          className="toggle"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+        <nav
+          id="navigation"
+          className={open ? "expanded" : ""}
+          aria-label="Main"
+        >
           {sections.map((name) => (
             <a
               key={name}
@@ -46,20 +76,12 @@ export default function Header() {
           ))}
         </nav>
         <a
-          className="pill black"
+          className="button quiet"
           href="#contact"
           onClick={() => setOpen(false)}
         >
-          Contact <ArrowUpRight size={18} />
+          Let's Talk <ArrowUpRight size={17} />
         </a>
-        <button
-          className="toggle"
-          aria-label="Navigation menu"
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <X /> : <Menu />}
-        </button>
       </div>
     </header>
   );

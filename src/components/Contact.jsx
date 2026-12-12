@@ -1,70 +1,78 @@
-import { useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { Check, Copy, ArrowUpRight, Download } from "lucide-react";
+import Heading from "./Heading";
+const email = "vinothkanna122004@gmail.com";
+const phone = "+91-7010986536";
 export default function Contact() {
-  const [copied, setCopied] = useState("");
-  const contactInfo = {
-    email: "vinothkanna122004@gmail.com",
-    phone: "+91-7010986536",
-    location: "Namakkal, Tamil Nadu",
-    timezone: "GMT +5:30",
-    linkedin: "https://www.linkedin.com/in/vinothkanna-jr",
-    github: "https://github.com/CodeByVinoth",
-    status: "Available for work",
-    workType: "Remote/Hybrid OK",
-  };
-  const c = contactInfo;
+  const [notice, setNotice] = useState("");
+  const timeout = useRef(null);
+  useEffect(() => () => clearTimeout(timeout.current), []);
   async function copy(value) {
     try {
       await navigator.clipboard.writeText(value);
-      setCopied(value);
+      setNotice(value);
     } catch {
-      setCopied("Select the text to copy manually.");
+      setNotice("Select the text to copy manually.");
     }
-    setTimeout(() => setCopied(""), 2200);
+    clearTimeout(timeout.current);
+    timeout.current = setTimeout(() => setNotice(""), 2400);
   }
   return (
-    <section id="contact">
+    <section className="chapter" id="contact">
       <div className="frame">
-        <h2>Let's Connect</h2>
-        <p>
-          Ready to bring your ideas to life? Let's build something amazing
-          together!
-        </p>
-        <div className="contact-grid">
+        <Heading
+          number="05"
+          caption="Ready to bring your ideas to life? Let's build something amazing together!"
+        >
+          Let's Connect
+        </Heading>
+        <div className="contact-grid" data-reveal>
           <div>
-            {[c.email, c.phone].map((value, index) => (
+            {[email, phone].map((value) => (
               <div className="address" key={value}>
-                <a href={(index ? "tel:" : "mailto:") + value}>{value}</a>
+                <a href={(value === email ? "mailto:" : "tel:") + value}>
+                  {value}
+                </a>
                 <button
                   aria-label={"Copy " + value}
                   onClick={() => copy(value)}
                 >
-                  {copied === value ? <Check /> : <Copy />}
+                  {notice === value ? <Check /> : <Copy />}
                 </button>
               </div>
             ))}
-            <div role="status">{copied.startsWith("Select") && copied}</div>
-            <p>
-              {c.location} · {c.timezone}
-            </p>
-            <p>
-              {c.status} · {c.workType}
-            </p>
+            <div role="status">
+              {notice &&
+                ([email, phone].includes(notice)
+                  ? "Copied to clipboard"
+                  : notice)}
+            </div>
+            <p>Namakkal, Tamil Nadu · GMT +5:30</p>
+            <p>Available for work · Remote/Hybrid OK</p>
           </div>
           <div>
             <p>Ready to collaborate on your next project!</p>
-            <a className="pill black" href={"mailto:" + c.email}>
-              Send Message ↗
+            <a className="button primary" href={"mailto:" + email}>
+              Send Message <ArrowUpRight size={20} />
             </a>
           </div>
         </div>
-        <div className="actions underline">
-          <a href={c.linkedin}>LinkedIn Profile</a>
-          <a href={c.github}>GitHub Repos</a>
-          <a href="/Vinothkanna_J_R_CV.pdf" download>
-            Resume
+        <div className="contact-links">
+          <a
+            className="inline-link"
+            href="https://www.linkedin.com/in/vinothkanna-jr"
+          >
+            LinkedIn Profile <ArrowUpRight />
           </a>
-          <a href="#home">Portfolio Site</a>
+          <a className="inline-link" href="https://github.com/CodeByVinoth">
+            GitHub Repos <ArrowUpRight />
+          </a>
+          <a className="inline-link" href="/Vinothkanna_J_R_CV.pdf" download>
+            Resume <Download />
+          </a>
+          <a className="inline-link" href="#home">
+            Portfolio Site <ArrowUpRight />
+          </a>
         </div>
       </div>
     </section>
